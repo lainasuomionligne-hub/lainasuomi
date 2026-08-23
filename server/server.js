@@ -63,6 +63,17 @@ app.use(
 
 app.use(express.json());
 
+app.use((error, req, res, next) => {
+  if (error.message === "Origine CORS non autorisée.") {
+    return res.status(403).json({
+      success: false,
+      message: "Origine CORS non autorisée.",
+    });
+  }
+
+  return next(error);
+});
+
 function loginRateLimit(req, res, next) {
   const key = req.ip || req.socket.remoteAddress || "unknown";
   const now = Date.now();

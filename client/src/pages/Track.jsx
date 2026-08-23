@@ -3,7 +3,7 @@ import axios from "axios";
 import "./Track.css";
 import { API_URL } from "../config";
 
-const statusSteps = ["En attente", "En cours", "Approuvé"];
+const statusSteps = ["En attente", "En cours", "Approuvé", "Refusé"];
 
 function Track() {
   const [loanId, setLoanId] = useState("");
