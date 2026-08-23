@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+node_modules/
+mongo-data/
+mongo-log/
+uploads/*
+!uploads/.gitkeep
+npm-debug.log*
+*.log

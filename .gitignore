@@ -1,0 +1,22 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+**/node_modules/
+
+# Build output
+**/dist/
+**/build/
+
+# Local database and logs
+server/mongo-data/
+server/mongo-log/
+server/uploads/
+
+# Tooling and OS files
+.vscode/
+.DS_Store
+Thumbs.db
+npm-debug.log*

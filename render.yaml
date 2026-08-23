@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: lainasuomi-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD_HASH
+        sync: false
+      - key: CLIENT_ORIGINS
+        value: https://lainasuomi-web.onrender.com
+
+  - type: web
+    name: lainasuomi-web
+    runtime: static
+    rootDir: client
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://lainasuomi-api.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
