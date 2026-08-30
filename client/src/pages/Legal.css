@@ -1,0 +1,149 @@
+.legal-page,
+.not-found-page {
+  min-height: 100vh;
+  padding: 24px 28px 40px;
+  background: #f4f8f6;
+  color: #102f35;
+  text-align: left;
+}
+
+.legal-nav,
+.legal-article,
+.not-found-page,
+.site-footer {
+  width: min(900px, 100%);
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.home-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #102f35;
+  font-family: var(--heading);
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.home-brand > span:last-child > span {
+  color: #0c7770;
+}
+
+.home-brand-mark {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 11px;
+  background: #102f35;
+  color: #d6ef82;
+  font-family: var(--heading);
+  font-weight: 800;
+}
+
+.legal-nav,
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.legal-nav {
+  margin-bottom: 48px;
+}
+
+.legal-nav > a:last-child,
+.not-found-page a {
+  color: #0c7770;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.legal-article {
+  padding: 48px clamp(22px, 5vw, 64px);
+  border: 1px solid #dce8e2;
+  border-radius: 24px;
+  background: #fff;
+}
+
+.legal-article h1,
+.not-found-page h1 {
+  margin: 0 0 28px;
+  font-family: var(--heading);
+  font-size: clamp(32px, 5vw, 44px);
+  line-height: 1.15;
+}
+
+.legal-article h2 {
+  margin: 28px 0 8px;
+  color: #102f35;
+  font-size: 18px;
+}
+
+.legal-article p,
+.not-found-page p {
+  color: #5f7470;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.not-found-page {
+  display: grid;
+  place-content: center;
+  min-height: 70vh;
+  text-align: center;
+  gap: 12px;
+}
+
+.site-footer {
+  flex-wrap: wrap;
+  margin-top: 40px;
+  padding-top: 22px;
+  border-top: 1px solid #dce8e2;
+  color: #8a9a95;
+  font-size: 12px;
+}
+
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.site-footer a {
+  color: #60736f;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: #0c7770;
+}
+
+.error-fallback {
+  display: grid;
+  gap: 12px;
+  place-content: center;
+  min-height: 100vh;
+  padding: 24px;
+  background: #f4f8f6;
+  color: #102f35;
+  text-align: center;
+}
+
+.error-fallback button {
+  justify-self: center;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #102f35;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}

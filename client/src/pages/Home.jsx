@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import usePageTitle from "../hooks/usePageTitle";
 import "./Home.css";
 
 const formatCurrency = (value) =>
@@ -11,6 +12,7 @@ const formatCurrency = (value) =>
 
 function Home() {
   const navigate = useNavigate();
+  usePageTitle("LainaSuomi | Financement digital");
   const [amount, setAmount] = useState(500000);
   const [duration, setDuration] = useState(12);
   const indicativeAnnualRate = 6.9;
@@ -25,6 +27,7 @@ function Home() {
 
   return (
     <main className="home-page">
+      <a className="skip-link" href="#simulator">Aller au simulateur</a>
       <nav className="home-nav" aria-label="Navigation principale">
         <a className="home-brand" href="/">
           <span className="home-brand-mark">L</span>
@@ -34,6 +37,7 @@ function Home() {
         <div className="home-nav-links">
           <a href="#solutions">Nos solutions</a>
           <a href="#process">Comment ça marche</a>
+          <a href="/suivi">Suivi dossier</a>
           <a href="/login">Espace équipe</a>
         </div>
 
@@ -96,7 +100,13 @@ function Home() {
             <small>Intérêts estimés : {formatCurrency(estimatedInterest)}</small>
             <small>Coût total indicatif : {formatCurrency(totalCost)}</small>
           </div>
-          <button className="simulator-action" type="button" onClick={() => navigate("/demande")}>
+          <button
+            className="simulator-action"
+            type="button"
+            onClick={() =>
+              navigate(`/demande?montant=${amount}&duree=${duration}`)
+            }
+          >
             Continuer avec cette simulation <span aria-hidden="true">→</span>
           </button>
           <small className="simulator-note">Simulation illustrative, non contractuelle. Le taux et l'acceptation dépendent de l'étude du dossier.</small>
@@ -123,7 +133,17 @@ function Home() {
         <div className="process-list"><div><span>01</span><p><strong>Simulez votre projet</strong><small>Obtenez une estimation en quelques secondes.</small></p></div><div><span>02</span><p><strong>Envoyez votre demande</strong><small>Renseignez vos informations en toute sécurité.</small></p></div><div><span>03</span><p><strong>Suivez votre dossier</strong><small>Recevez une réponse et restez informé.</small></p></div></div>
       </section>
 
-      <footer className="home-footer"><a className="home-brand" href="/"><span className="home-brand-mark">L</span><span>Laina<span>Suomi</span></span></a><span>Financer les projets qui comptent.</span><a href="/suivi">Suivre un dossier</a><a href="/login">Accès équipe</a></footer>
+      <footer className="home-footer">
+        <a className="home-brand" href="/">
+          <span className="home-brand-mark">L</span>
+          <span>Laina<span>Suomi</span></span>
+        </a>
+        <span>Plateforme de pré-demande. Simulation non contractuelle.</span>
+        <a href="/suivi">Suivre un dossier</a>
+        <a href="/mentions-legales">Mentions légales</a>
+        <a href="/confidentialite">Confidentialité</a>
+        <a href="/login">Accès équipe</a>
+      </footer>
     </main>
   );
 }

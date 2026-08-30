@@ -1,3 +1,21 @@
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -48px;
+  z-index: 10;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #102f35;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
 .home-page {
   position: relative;
   min-height: 100vh;
@@ -165,7 +183,8 @@
   .home-hero { grid-template-columns: 1fr; gap: 45px; padding-top: 42px; }
   .home-hero::before { top: -20px; right: -12px; width: 100%; height: 470px; clip-path: polygon(0 0, 100% 0, 100% 75%, 0 100%); }
   .simulator-card { max-width: 560px; }
-  .home-nav-links { display: none; }
+  .home-nav { flex-wrap: wrap; }
+  .home-nav-links { gap: 16px; margin: 12px 0 0; margin-right: 0; width: 100%; order: 3; }
 }
 
 @media (max-width: 650px) {

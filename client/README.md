@@ -26,8 +26,9 @@ VITE_API_URL=https://api.example.com
 ## Pages
 
 - `/` : accueil et simulateur ;
-- `/demande` : formulaire en trois étapes ;
+- `/demande` : formulaire en trois étapes (prérempli depuis le simulateur) ;
 - `/suivi` : suivi d'un dossier ;
+- `/mentions-legales` et `/confidentialite` : informations légales ;
 - `/login` et `/admin` : espace équipe.
 
 ## Verification

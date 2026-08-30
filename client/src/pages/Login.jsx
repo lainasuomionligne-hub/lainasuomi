@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { api } from "../api";
+import usePageTitle from "../hooks/usePageTitle";
 import "./Login.css";
-import { API_URL } from "../config";
 
 function Login() {
   const navigate = useNavigate();
+  usePageTitle("Connexion équipe | LainaSuomi");
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -19,35 +21,14 @@ function Login() {
     setLoading(true);
 
     try {
-      const response = await fetch(
-        `${API_URL}/api/admin/login`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ email, password }),
-        }
-      );
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          data.message || "Identifiants incorrects."
-        );
-      }
-
-      // Enregistrer le token
-      localStorage.setItem("token", data.token);
-
-      // Redirection vers l'administration
+      const response = await api.post("/api/admin/login", { email, password });
+      localStorage.setItem("token", response.data.token);
       navigate("/admin");
     } catch (err) {
-      console.error("Erreur connexion :", err);
-
       setError(
-        err.message || "Erreur lors de la connexion."
+        err.response?.data?.message ||
+          err.message ||
+          "Erreur lors de la connexion."
       );
     } finally {
       setLoading(false);
@@ -128,7 +109,7 @@ function Login() {
         </div>
       </div>
 
-      <p className="login-footer">LainaSuomi · Plateforme de financement digital</p>
+      <p className="login-footer">LainaSuomi · Accès réservé · Simulation non contractuelle</p>
     </div>
   );
 }

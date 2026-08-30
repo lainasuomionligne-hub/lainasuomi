@@ -21,6 +21,12 @@ services:
         sync: false
       - key: CLIENT_ORIGINS
         value: https://lainasuomi-web.onrender.com
+      - key: EMAIL_USER
+        sync: false
+      - key: EMAIL_PASS
+        sync: false
+      - key: EMAIL_NOTIFY_TO
+        sync: false
 
   - type: web
     name: lainasuomi-web

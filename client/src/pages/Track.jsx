@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import { api } from "../api";
+import SiteFooter from "../components/SiteFooter";
+import usePageTitle from "../hooks/usePageTitle";
 import "./Track.css";
-import { API_URL } from "../config";
 
-const statusSteps = ["En attente", "En cours", "Approuvé", "Refusé"];
+const progressSteps = ["En attente", "En cours", "Décision"];
 
 function Track() {
+  usePageTitle("Suivi de dossier | LainaSuomi");
   const [loanId, setLoanId] = useState("");
   const [email, setEmail] = useState("");
   const [loan, setLoan] = useState(null);
@@ -14,10 +16,11 @@ function Track() {
   const [errorType, setErrorType] = useState("");
 
   useEffect(() => {
-    const dossier = new URLSearchParams(window.location.search).get("dossier");
-    if (dossier) {
-      setLoanId(dossier);
-    }
+    const params = new URLSearchParams(window.location.search);
+    const dossier = params.get("dossier");
+    const emailFromQuery = params.get("email");
+    if (dossier) setLoanId(dossier);
+    if (emailFromQuery) setEmail(emailFromQuery);
   }, []);
 
   const handleSubmit = async (event) => {
@@ -28,8 +31,8 @@ function Track() {
     setLoading(true);
 
     try {
-      const response = await axios.get(
-        `${API_URL}/api/loans/${encodeURIComponent(loanId.trim())}`,
+      const response = await api.get(
+        `/api/loans/${encodeURIComponent(loanId.trim())}`,
         { params: { email: email.trim() } }
       );
       setLoan(response.data.loan);
@@ -52,9 +55,13 @@ function Track() {
     }
   };
 
-  const currentStep = loan
-    ? statusSteps.indexOf(loan.status)
-    : -1;
+  const currentStep = !loan
+    ? -1
+    : loan.status === "En attente"
+      ? 0
+      : loan.status === "En cours"
+        ? 1
+        : 2;
 
   return (
     <main className="track-page">
@@ -101,7 +108,9 @@ function Track() {
                 <span>Dossier de financement</span>
                 <h2>{loan.full_name}</h2>
               </div>
-              <strong className="track-status">{loan.status}</strong>
+              <strong className={`track-status ${loan.status === "Refusé" ? "rejected" : loan.status === "Approuvé" ? "approved" : ""}`}>
+                {loan.status}
+              </strong>
             </div>
             <div className="track-summary">
               <div><span>Montant demandé</span><strong>{Number(loan.amount).toLocaleString("fr-FR")} EUR</strong></div>
@@ -109,11 +118,33 @@ function Track() {
               <div><span>Référence</span><strong>{loan._id}</strong></div>
             </div>
             <div className="track-progress">
-              {statusSteps.map((status, index) => <div className={index <= currentStep ? "reached" : ""} key={status}><span>{index + 1}</span><small>{status}</small></div>)}
+              {progressSteps.map((status, index) => {
+                const reached = index <= currentStep;
+                const decisionClass =
+                  index === 2 && loan.status === "Refusé"
+                    ? "reached rejected"
+                    : index === 2 && loan.status === "Approuvé"
+                      ? "reached approved"
+                      : reached
+                        ? "reached"
+                        : "";
+                const label =
+                  index === 2 && (loan.status === "Approuvé" || loan.status === "Refusé")
+                    ? loan.status
+                    : status;
+
+                return (
+                  <div className={decisionClass} key={status}>
+                    <span>{index + 1}</span>
+                    <small>{label}</small>
+                  </div>
+                );
+              })}
             </div>
           </section>
         )}
       </section>
+      <SiteFooter />
     </main>
   );
 }

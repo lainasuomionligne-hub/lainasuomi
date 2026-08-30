@@ -1,3 +1,9 @@
+.loan-page .site-footer {
+  width: min(950px, 100%);
+  margin-top: 28px;
+  padding-top: 18px;
+}
+
 .loan-page {
   min-height: 100vh;
   padding: 50px 20px;
@@ -60,10 +66,48 @@
   border: 1px solid #a7f3d0;
 }
 
-.tracking-link {
+.loan-reference {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #a7f3d0;
+}
+
+.loan-reference span,
+.loan-reference small {
   display: block;
+  font-weight: 500;
+}
+
+.loan-reference strong {
+  overflow-wrap: anywhere;
+  font-size: 15px;
+}
+
+.loan-reference-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.loan-reference-actions button {
+  padding: 8px 12px;
+  border: 1px solid #0c7770;
+  border-radius: 8px;
+  background: #fff;
+  color: #0c7770;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tracking-link {
+  display: inline-block;
   width: fit-content;
-  margin-top: 8px;
   color: #0c7770;
   font-size: 13px;
   font-weight: 700;

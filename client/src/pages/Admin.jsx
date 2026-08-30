@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Admin.css";
 import { API_URL } from "../config";
+import usePageTitle from "../hooks/usePageTitle";
 
 const statuses = ["Tous les statuts", "En attente", "En cours", "Approuvé", "Refusé"];
 
@@ -10,6 +11,7 @@ const formatAmount = (amount) =>
 
 function Admin() {
   const navigate = useNavigate();
+  usePageTitle("Administration | LainaSuomi");
   const [loans, setLoans] = useState([]);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
@@ -68,8 +70,6 @@ function Admin() {
 
       setLoans(Array.isArray(data.loans) ? data.loans : []);
     } catch (err) {
-      console.error("Erreur chargement :", err);
-
       setError(
         err.message ||
           "Impossible de charger les demandes."
@@ -144,8 +144,6 @@ function Admin() {
         setMessage("");
       }, 3000);
     } catch (err) {
-      console.error("Erreur statut :", err);
-
       setError(
         err.message ||
           "Impossible de modifier le statut."
@@ -212,8 +210,6 @@ function Admin() {
         setMessage("");
       }, 3000);
     } catch (err) {
-      console.error("Erreur suppression :", err);
-
       setError(
         err.message ||
           "Impossible de supprimer la demande."

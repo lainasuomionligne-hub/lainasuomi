@@ -1,7 +1,9 @@
-import { useState } from "react";
-import axios from "axios";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { api } from "../api";
+import SiteFooter from "../components/SiteFooter";
+import usePageTitle from "../hooks/usePageTitle";
 import "./Loan.css";
-import { API_URL } from "../config";
 
 const initialForm = {
   full_name: "",
@@ -16,13 +18,34 @@ const initialForm = {
 };
 
 function Loan() {
+  const [searchParams] = useSearchParams();
+  usePageTitle("Demande de financement | LainaSuomi");
   const [form, setForm] = useState(initialForm);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [submittedLoanId, setSubmittedLoanId] = useState("");
+  const [submittedEmail, setSubmittedEmail] = useState("");
+  const [copied, setCopied] = useState(false);
   const [fieldErrors, setFieldErrors] = useState([]);
   const [step, setStep] = useState(1);
+
+  useEffect(() => {
+    const amount = Number(searchParams.get("montant"));
+    const duration = Number(searchParams.get("duree"));
+    const validDurations = [3, 6, 12, 18, 24, 36];
+
+    setForm((prev) => ({
+      ...prev,
+      amount:
+        Number.isFinite(amount) && amount >= 100000 && amount <= 3000000
+          ? String(amount)
+          : prev.amount,
+      duration: validDurations.includes(duration)
+        ? String(duration)
+        : prev.duration,
+    }));
+  }, [searchParams]);
 
   const stepFields = {
     1: ["full_name", "email", "phone", "address"],
@@ -32,7 +55,10 @@ function Loan() {
 
   const estimatedMonthly =
     form.amount && form.duration
-      ? Math.round(Number(form.amount) / Number(form.duration))
+      ? Math.round(
+          (Number(form.amount) * (6.9 / 100 / 12)) /
+            (1 - (1 + 6.9 / 100 / 12) ** -Number(form.duration))
+        )
       : 0;
 
   const handleChange = (e) => {
@@ -113,9 +139,7 @@ function Loan() {
     setLoading(true);
 
     try {
-  const response = await axios.post(
-    `${API_URL}/api/loans`,
-    {
+  const response = await api.post("/api/loans", {
       full_name: form.full_name.trim(),
       email: form.email.trim(),
       phone: form.phone.trim(),
@@ -125,20 +149,17 @@ function Loan() {
       monthly_income: Number(form.monthly_income),
       employment_status: form.employment_status,
       address: form.address.trim(),
-    }
-  );
-
-  console.log("Réponse serveur :", response.data);
+    });
 
   const loanId = response.data.loanId || response.data.loan?._id;
   setSubmittedLoanId(loanId || "");
+  setSubmittedEmail(form.email.trim());
+  setCopied(false);
   setMessage("Votre demande a été envoyée avec succès.");
 
   setForm(initialForm);
   setStep(1);
 } catch (err) {
-  console.error("Erreur lors de l'envoi :", err);
-
   if (err.response) {
     if (err.response.status === 422) {
       setFieldErrors(err.response.data?.fields || []);
@@ -147,7 +168,7 @@ function Loan() {
       err.response.data?.message ||
         "Le serveur a refusé la demande."
     );
-  } else if (err.request) {
+  } else if (err.code === "ECONNABORTED" || err.request) {
     setError(
       "Le service de demande est momentanément indisponible. Vérifiez votre connexion puis réessayez."
     );
@@ -200,9 +221,36 @@ function Loan() {
           <div className="loan-message success">
             ✅ {message}
             {submittedLoanId && (
-              <a className="tracking-link" href={`/suivi?dossier=${submittedLoanId}`}>
-                Suivre mon dossier →
-              </a>
+              <div className="loan-reference">
+                <span>Numéro de dossier</span>
+                <strong>{submittedLoanId}</strong>
+                <small>Conservez cette référence : elle vous sera demandée pour le suivi.</small>
+                <div className="loan-reference-actions">
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      try {
+                        await navigator.clipboard.writeText(submittedLoanId);
+                        setCopied(true);
+                      } catch {
+                        setCopied(false);
+                      }
+                    }}
+                  >
+                    {copied ? "Référence copiée" : "Copier la référence"}
+                  </button>
+                  <a
+                    className="tracking-link"
+                    href={`/suivi?dossier=${encodeURIComponent(submittedLoanId)}${
+                      submittedEmail
+                        ? `&email=${encodeURIComponent(submittedEmail)}`
+                        : ""
+                    }`}
+                  >
+                    Suivre mon dossier →
+                  </a>
+                </div>
+              </div>
             )}
           </div>
         )}
@@ -385,9 +433,9 @@ function Loan() {
                   id="monthly_income"
                   name="monthly_income"
                   type="number"
-                  min="100000"
-                  max="3000000"
-                  placeholder="Ex : 250000"
+                  min="0"
+                  max="100000000"
+                  placeholder="Ex : 2500"
                   value={form.monthly_income}
                   onChange={handleChange}
                   required
@@ -412,7 +460,8 @@ function Loan() {
                   id="amount"
                   name="amount"
                   type="number"
-                  min="1"
+                  min="100000"
+                  max="3000000"
                   placeholder="Ex : 500000"
                   value={form.amount}
                   onChange={handleChange}
@@ -518,6 +567,7 @@ function Loan() {
 
         </form>
       </div>
+      <SiteFooter />
     </div>
   );
 }

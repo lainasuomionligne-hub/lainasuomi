@@ -1,14 +1,18 @@
 const mongoose = require("mongoose");
 
-const connectDB = async () => {
-  try {
-    await mongoose.connect("mongodb://127.0.0.1:27017/loan_db");
+async function connectDB(mongoUri) {
+  mongoose.connection.on("error", (error) => {
+    console.error("Erreur MongoDB :", error.message);
+  });
 
-    console.log("✅ MongoDB connecté avec succès");
+  try {
+    await mongoose.connect(mongoUri, {
+      serverSelectionTimeoutMS: 5000,
+    });
+    console.log("MongoDB connecté");
   } catch (error) {
-    console.error("❌ Erreur de connexion MongoDB :", error.message);
-    process.exit(1);
+    console.error("Erreur MongoDB :", error.message);
   }
-};
+}
 
 module.exports = connectDB;
